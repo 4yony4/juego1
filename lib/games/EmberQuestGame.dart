@@ -1,8 +1,19 @@
+import 'dart:ui';
+
 import 'package:flame/components.dart';
 import 'package:flame/game.dart';
 import 'package:juego1/actors/EmberPlayer.dart';
 
+import '../actors/WaterEnemy.dart';
+import '../managers/segment_manager.dart';
+import '../objects/GroundBlock.dart';
+import '../objects/PlatformBlock.dart';
+import '../objects/Star.dart';
+
 class EmberQuestGame extends FlameGame {
+
+  late EmberPlayer emberPlayer;
+
   EmberQuestGame();
 
   @override
@@ -19,10 +30,58 @@ class EmberQuestGame extends FlameGame {
 
 
     camera.viewfinder.anchor = Anchor.topLeft;
+    initializeGame();
 
-    EmberPlayer emberPlayer=EmberPlayer(position: Vector2(50, 100));
+  }
 
+  @override
+  Color backgroundColor() {
+    return const Color.fromARGB(255, 173, 223, 247);
+  }
+
+  void initializeGame() {
+    // Assume that size.x < 3200
+    final segmentsToLoad = (size.x / 640).ceil();
+    segmentsToLoad.clamp(0, segments.length);
+
+    for (var i = 0; i <= segmentsToLoad; i++) {
+      loadGameSegments(i, (640 * i).toDouble());
+    }
+
+    emberPlayer = EmberPlayer(
+      position: Vector2(128, canvasSize.y - 70),
+    );
     world.add(emberPlayer);
+  }
 
+  void loadGameSegments(int segmentIndex, double xPositionOffset) {
+    for (final block in segments[segmentIndex]) {
+      switch (block.blockType) {
+        case GroundBlock:
+          add(GroundBlock(
+            gridPosition: block.gridPosition,
+            xOffset: xPositionOffset,
+          ));
+        case PlatformBlock:
+          add(PlatformBlock(
+            gridPosition: block.gridPosition,
+            xOffset: xPositionOffset,
+          ));
+        case Star:
+          world.add(
+            Star(
+              gridPosition: block.gridPosition,
+              xOffset: xPositionOffset,
+            ),
+          );
+        case WaterEnemy:
+          world.add(
+            WaterEnemy(
+              gridPosition: block.gridPosition,
+              xOffset: xPositionOffset,
+            ),
+          );
+      }
+    }
   }
 }
