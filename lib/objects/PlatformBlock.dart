@@ -7,6 +7,7 @@ class PlatformBlock extends SpriteComponent
     with HasGameRef<EmberQuestGame> {
   final Vector2 gridPosition;
   double xOffset;
+  final Vector2 velocity = Vector2.zero();
 
   PlatformBlock({
     required this.gridPosition,
@@ -26,7 +27,9 @@ class PlatformBlock extends SpriteComponent
 
   @override
   void update(double dt) {
+    velocity.x = gameRef.objectSpeed;
+    position += velocity * dt;
+    if (position.x < -size.x) removeFromParent();
     super.update(dt);
-
   }
 }

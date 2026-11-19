@@ -1,10 +1,29 @@
 import 'dart:ui';
 
+import 'package:flame/collisions.dart';
 import 'package:flame/components.dart';
+import 'package:flutter/cupertino.dart';
+import 'package:flutter/services.dart';
 
 import '../games/EmberQuestGame.dart';
+import '../objects/GroundBlock.dart';
+import '../objects/PlatformBlock.dart';
 
-class EmberPlayer extends SpriteAnimationComponent with HasGameRef<EmberQuestGame> {
+class EmberPlayer extends SpriteAnimationComponent
+    with HasGameRef<EmberQuestGame>,KeyboardHandler,CollisionCallbacks {
+
+  int horizontalDirection = 0;
+  final Vector2 velocity = Vector2.zero();
+  final double moveSpeed = 200;
+
+  final double gravity = 15;
+  final double jumpSpeed = 600;
+  final double terminalVelocity = 150;
+
+  final Vector2 fromAbove = Vector2(0, -1);
+  bool isOnGround = false;
+
+  bool hasJumped = false;
 
   EmberPlayer({
     required super.position,
@@ -21,11 +40,77 @@ class EmberPlayer extends SpriteAnimationComponent with HasGameRef<EmberQuestGam
         stepTime: 0.12,
       ),
     );
+    add(CircleHitbox());
   }
 
   @override
   void update(double dt) {
     // TODO: implement update
+    velocity.x = horizontalDirection * moveSpeed;
+
+
+    if (horizontalDirection < 0 && scale.x > 0) {
+      flipHorizontally();
+    } else if (horizontalDirection > 0 && scale.x < 0) {
+      flipHorizontally();
+    }
+
+    // Apply basic gravity
+    velocity.y += gravity;
+
+    // Determine if ember has jumped
+    if (hasJumped) {
+      velocity.y = -jumpSpeed;
+      hasJumped = false;
+    }
+
+    velocity.y = velocity.y.clamp(-jumpSpeed, terminalVelocity);
+
+    position += velocity * dt;
     super.update(dt);
+  }
+
+  @override
+  bool onKeyEvent(KeyEvent event, Set<LogicalKeyboardKey> keysPressed) {
+    horizontalDirection = 0;
+    horizontalDirection += (keysPressed.contains(LogicalKeyboardKey.keyA) ||
+        keysPressed.contains(LogicalKeyboardKey.arrowLeft))
+        ? -1
+        : 0;
+    horizontalDirection += (keysPressed.contains(LogicalKeyboardKey.keyD) ||
+        keysPressed.contains(LogicalKeyboardKey.arrowRight))
+        ? 1
+        : 0;
+
+    hasJumped = keysPressed.contains(LogicalKeyboardKey.space);
+
+    return true;
+  }
+
+  @override
+  void onCollision(List<Vector2> intersectionPoints, PositionComponent other) {
+    if (other is GroundBlock || other is PlatformBlock) {
+      if (intersectionPoints.length == 2) {
+        // Calculate the collision normal and separation distance.
+        final mid = (intersectionPoints.elementAt(0) +
+            intersectionPoints.elementAt(1)) / 2;
+
+        final collisionNormal = absoluteCenter - mid;
+        final separationDistance = (size.x / 2) - collisionNormal.length;
+        collisionNormal.normalize();
+
+        // If collision normal is almost upwards,
+        // ember must be on ground.
+        if (fromAbove.dot(collisionNormal) > 0.9) {
+          isOnGround = true;
+        }
+
+        // Resolve collision by moving ember along
+        // collision normal by separation distance.
+        position += collisionNormal.scaled(separationDistance);
+      }
+    }
+
+    super.onCollision(intersectionPoints, other);
   }
 }

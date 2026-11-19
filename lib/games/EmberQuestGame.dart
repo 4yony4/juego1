@@ -1,6 +1,7 @@
 import 'dart:ui';
 
 import 'package:flame/components.dart';
+import 'package:flame/events.dart';
 import 'package:flame/game.dart';
 import 'package:juego1/actors/EmberPlayer.dart';
 
@@ -10,9 +11,11 @@ import '../objects/GroundBlock.dart';
 import '../objects/PlatformBlock.dart';
 import '../objects/Star.dart';
 
-class EmberQuestGame extends FlameGame {
+class EmberQuestGame extends FlameGame
+    with HasKeyboardHandlerComponents,HasCollisionDetection{
 
   late EmberPlayer emberPlayer;
+  double objectSpeed = 0.0;
 
   EmberQuestGame();
 

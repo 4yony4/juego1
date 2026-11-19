@@ -45,6 +45,9 @@ class WaterEnemy extends SpriteAnimationComponent
 
   @override
   void update(double dt) {
+    velocity.x = gameRef.objectSpeed;
+    position += velocity * dt;
+    if (position.x < -size.x) removeFromParent();
     super.update(dt);
   }
 }
