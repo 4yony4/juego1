@@ -4,6 +4,7 @@ import 'package:flame/collisions.dart';
 import 'package:flame/components.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/services.dart';
+import 'package:juego1/actors/WaterEnemy.dart';
 
 import '../games/EmberQuestGame.dart';
 import '../objects/GroundBlock.dart';
@@ -25,9 +26,16 @@ class EmberPlayer extends SpriteAnimationComponent
 
   bool hasJumped = false;
 
+  int iVidas=3;
+  Vector2 vecPosicionInicial=Vector2(0, 0);
+
+
   EmberPlayer({
-    required super.position,
-  }) : super(size: Vector2(64,64), anchor: Anchor.center);
+    required Vector2 posInit,
+  }) : super(size: Vector2(64,64), anchor: Anchor.center){
+    vecPosicionInicial=posInit;
+    super.position=posInit;
+  }
 
   @override
   void onLoad() {
@@ -109,6 +117,17 @@ class EmberPlayer extends SpriteAnimationComponent
         // collision normal by separation distance.
         position += collisionNormal.scaled(separationDistance);
       }
+    }
+
+    if(other is WaterEnemy){
+      if(iVidas>0){
+        iVidas--;
+        position=vecPosicionInicial;
+      }
+      else{
+        removeFromParent();
+      }
+
     }
 
     super.onCollision(intersectionPoints, other);

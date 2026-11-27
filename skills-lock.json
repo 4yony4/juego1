@@ -35,6 +35,13 @@
       "sourceType": "github",
       "skillPath": "skills/disciplines/performance-optimization/SKILL.md",
       "computedHash": "a73d59038c278242bef4e1d80c9b1657ac472de3d68db88164e93d5c00f80197"
+    },
+    "sprite-stacking": {
+      "source": "danielwh2/sprite-stacking",
+      "commit": "0cce02efe6aa81fffcd05744d7ab65d40f412de2",
+      "sourceType": "github",
+      "skillPath": "skills/sprite-stacking/SKILL.md",
+      "computedHash": "a630760770f95ce91e8cb689ff625a82fcf002b8175c0a9711a005d35ee8e2c7"
     }
   }
 }

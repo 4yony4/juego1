@@ -52,7 +52,7 @@ class EmberQuestGame extends FlameGame
     }
 
     emberPlayer = EmberPlayer(
-      position: Vector2(128, canvasSize.y - 70),
+      posInit: Vector2(128, canvasSize.y - 70),
     );
     world.add(emberPlayer);
   }
