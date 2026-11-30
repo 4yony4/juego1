@@ -3,6 +3,7 @@ import 'dart:ui';
 import 'package:flame/components.dart';
 import 'package:flame/events.dart';
 import 'package:flame/game.dart';
+import 'package:flame_tiled/flame_tiled.dart';
 import 'package:juego1/actors/EmberPlayer.dart';
 
 import '../actors/WaterEnemy.dart';
@@ -16,6 +17,7 @@ class EmberQuestGame extends FlameGame
 
   late EmberPlayer emberPlayer;
   double objectSpeed = 0.0;
+  late TiledComponent mapa1;
 
   EmberQuestGame();
 
@@ -31,6 +33,10 @@ class EmberQuestGame extends FlameGame
       'assets/images/water_enemy.png',
     ]);
 
+    mapa1=await TiledComponent.load(
+      'assets/tiles/mapa1.tmx',
+      Vector2.all(32),
+    );
 
     camera.viewfinder.anchor = Anchor.topLeft;
     initializeGame();
@@ -43,6 +49,7 @@ class EmberQuestGame extends FlameGame
   }
 
   void initializeGame() {
+    /*
     // Assume that size.x < 3200
     final segmentsToLoad = (size.x / 640).ceil();
     segmentsToLoad.clamp(0, segments.length);
@@ -50,6 +57,9 @@ class EmberQuestGame extends FlameGame
     for (var i = 0; i <= segmentsToLoad; i++) {
       loadGameSegments(i, (640 * i).toDouble());
     }
+    */
+
+    world.add(mapa1);
 
     emberPlayer = EmberPlayer(
       posInit: Vector2(128, canvasSize.y - 70),
