@@ -5,6 +5,7 @@ import 'package:flame/events.dart';
 import 'package:flame/game.dart';
 import 'package:flame_tiled/flame_tiled.dart';
 import 'package:juego1/actors/EmberPlayer.dart';
+import 'package:juego1/objects/Suelo.dart';
 
 import '../actors/WaterEnemy.dart';
 import '../managers/segment_manager.dart';
@@ -35,7 +36,7 @@ class EmberQuestGame extends FlameGame
 
     mapa1=await TiledComponent.load(
       'assets/tiles/mapa1.tmx',
-      Vector2.all(32),
+      Vector2.all(128),
     );
 
     camera.viewfinder.anchor = Anchor.topLeft;
@@ -59,12 +60,43 @@ class EmberQuestGame extends FlameGame
     }
     */
 
+    addActors();
+    addSuelosColisiones();
     world.add(mapa1);
 
-    emberPlayer = EmberPlayer(
-      posInit: Vector2(128, canvasSize.y - 70),
-    );
-    world.add(emberPlayer);
+
+
+  }
+
+  void addSuelosColisiones(){
+    ObjectGroup suelos=mapa1.tileMap.getLayer<ObjectGroup>("Suelos")!;
+    for(TiledObject object in suelos.objects){
+      Vector2 gridPosition=Vector2(object.x, object.y);
+      Vector2 vecSize=Vector2(object.width, object.height);
+      world.add(Suelo(gridPosition: gridPosition, vecSize: vecSize));
+    }
+  }
+
+  void addActors(){
+    ObjectGroup actors=mapa1.tileMap.getLayer<ObjectGroup>("Actors")!;
+    for(TiledObject object in actors.objects){
+
+      if(object.name=="emberPos"){
+        emberPlayer = EmberPlayer(
+          posInit: Vector2(object.x, object.y),
+        );
+        world.add(emberPlayer);
+      }
+
+      if(object.name=="waterEnemy"){
+        //print("--->>>>> "+object.name+" "+object.x.toString()+" "+object.y.toString());
+        WaterEnemy we=WaterEnemy(
+          gridPosition: Vector2(object.x, object.y),
+          xOffset: 0,
+        );
+        world.add(we);
+      }
+    }
   }
 
   void loadGameSegments(int segmentIndex, double xPositionOffset) {

@@ -26,9 +26,13 @@ class WaterEnemy extends SpriteAnimationComponent
         stepTime: 0.70,
       ),
     );
-    position = Vector2(
+    /*position = Vector2(
       (gridPosition.x * size.x) + xOffset,
       gameRef.size.y - (gridPosition.y * size.y),
+    );*/
+    position = Vector2(
+      gridPosition.x+ xOffset,
+      gridPosition.y,
     );
     add(RectangleHitbox(collisionType: CollisionType.passive));
     add(

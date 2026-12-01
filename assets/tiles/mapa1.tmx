@@ -1,6 +1,40 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<map version="1.10" tiledversion="1.12.2" orientation="orthogonal" renderorder="right-down" width="30" height="20" tilewidth="128" tileheight="128" infinite="0" nextlayerid="4" nextobjectid="1">
+<map version="1.10" tiledversion="1.12.2" orientation="orthogonal" renderorder="right-down" width="30" height="20" tilewidth="128" tileheight="128" infinite="0" nextlayerid="6" nextobjectid="17">
  <tileset firstgid="1" source="tiles1.tsx"/>
+ <objectgroup id="4" name="Actors">
+  <object id="1" name="emberPos" x="155.295" y="350.523">
+   <point/>
+  </object>
+  <object id="2" name="waterEnemy" x="2112.01" y="803.097">
+   <point/>
+  </object>
+  <object id="4" name="emberPos" x="448.137" y="359.397">
+   <point/>
+  </object>
+  <object id="5" name="emberPos" x="732.105" y="359.397">
+   <point/>
+  </object>
+  <object id="6" name="waterEnemy" x="1095.94" y="567.936">
+   <point/>
+  </object>
+  <object id="7" name="waterEnemy" x="1011.64" y="350.523">
+   <point/>
+  </object>
+  <object id="8" name="waterEnemy" x="1087.06" y="363.834">
+   <point/>
+  </object>
+  <object id="9" name="waterEnemy" x="931.77" y="350.523">
+   <point/>
+  </object>
+  <object id="10" name="waterEnemy" x="922.896" y="567.936">
+   <point/>
+  </object>
+ </objectgroup>
+ <objectgroup id="5" name="Suelos">
+  <object id="11" x="-2" y="383" width="770" height="130"/>
+  <object id="12" x="1408" y="896" width="1146.67" height="129.333"/>
+  <object id="13" x="639.394" y="1924.24" width="1921.21" height="642.424"/>
+ </objectgroup>
  <layer id="1" name="Tile Layer 1" width="30" height="20">
   <data encoding="csv">
 0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
@@ -18,7 +52,7 @@
 0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
 0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
 0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
-17,17,17,17,17,3,3,3,3,3,3,3,3,3,3,3,3,3,3,1,0,0,0,0,0,0,0,0,0,0,
+17,17,17,17,17,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,0,0,0,0,0,0,0,0,0,0,
 18,18,18,18,18,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,17,17,17,17,17,17,17,17,17,17,
 18,18,18,18,18,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,18,18,18,18,18,18,18,18,18,18,
 18,18,18,18,18,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,18,18,18,18,18,18,18,18,18,18,
@@ -30,7 +64,7 @@
 0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
 0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
 0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
-0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+3,3,3,3,3,3,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
 0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
 0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
 0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
