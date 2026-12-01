@@ -9,6 +9,7 @@ import 'package:juego1/objects/Suelo.dart';
 
 import '../actors/WaterEnemy.dart';
 import '../managers/segment_manager.dart';
+import '../objects/Decor.dart';
 import '../objects/GroundBlock.dart';
 import '../objects/PlatformBlock.dart';
 import '../objects/Star.dart';
@@ -59,13 +60,28 @@ class EmberQuestGame extends FlameGame
       loadGameSegments(i, (640 * i).toDouble());
     }
     */
-
+    world.add(mapa1);
     addActors();
     addSuelosColisiones();
-    world.add(mapa1);
+    addDecorsColisiones();
 
 
+  }
 
+  void addDecorsColisiones(){
+    ObjectGroup decor=mapa1.tileMap.getLayer<ObjectGroup>("Decor")!;
+    for(TiledObject object in decor.objects){
+      //print("---->>>>> "+object.x.toString()+"   "+object.y.toString());
+      if(object.isPolygon){
+        List<Vector2> puntos=[];
+        for(final punto in object.polygon){
+          //print("---->>>>>!!!! "+punto.x.toString()+"   "+punto.y.toString());
+          // En Tiled cada punto es relativo a la posicion del objeto
+          puntos.add(Vector2(object.x+punto.x, object.y+punto.y));
+        }
+        world.add(Decor(puntos: puntos));
+      }
+    }
   }
 
   void addSuelosColisiones(){

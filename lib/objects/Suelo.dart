@@ -10,7 +10,7 @@ class Suelo extends RectangleComponent{
     required this.gridPosition,
     required this.vecSize,
   }) : super(position:gridPosition, size: vecSize){
-
+    renderShape = false;
   }
 
   @override

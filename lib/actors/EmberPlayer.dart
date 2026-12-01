@@ -5,6 +5,7 @@ import 'package:flame/components.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/services.dart';
 import 'package:juego1/actors/WaterEnemy.dart';
+import 'package:juego1/objects/Decor.dart';
 import 'package:juego1/objects/Suelo.dart';
 
 import '../games/EmberQuestGame.dart';
@@ -98,8 +99,8 @@ class EmberPlayer extends SpriteAnimationComponent
 
   @override
   void onCollision(List<Vector2> intersectionPoints, PositionComponent other) {
-    if (other is GroundBlock || other is PlatformBlock || other is Suelo) {
-      if (intersectionPoints.length == 2) {
+    if (other is GroundBlock || other is PlatformBlock || other is Suelo || other is Decor) {
+      //if (intersectionPoints.length == 2) {
         // Calculate the collision normal and separation distance.
         final mid = (intersectionPoints.elementAt(0) +
             intersectionPoints.elementAt(1)) / 2;
@@ -117,7 +118,7 @@ class EmberPlayer extends SpriteAnimationComponent
         // Resolve collision by moving ember along
         // collision normal by separation distance.
         position += collisionNormal.scaled(separationDistance);
-      }
+      //}
     }
 
     if(other is WaterEnemy){
