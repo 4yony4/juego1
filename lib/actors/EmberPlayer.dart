@@ -100,7 +100,8 @@ class EmberPlayer extends SpriteAnimationComponent
   @override
   void onCollision(List<Vector2> intersectionPoints, PositionComponent other) {
     if (other is GroundBlock || other is PlatformBlock || other is Suelo || other is Decor) {
-      //if (intersectionPoints.length == 2) {
+      if (intersectionPoints.length == 2) {
+        print("HEY HEY HEY!!!");
         // Calculate the collision normal and separation distance.
         final mid = (intersectionPoints.elementAt(0) +
             intersectionPoints.elementAt(1)) / 2;
@@ -118,7 +119,7 @@ class EmberPlayer extends SpriteAnimationComponent
         // Resolve collision by moving ember along
         // collision normal by separation distance.
         position += collisionNormal.scaled(separationDistance);
-      //}
+      }
     }
 
     if(other is WaterEnemy){
