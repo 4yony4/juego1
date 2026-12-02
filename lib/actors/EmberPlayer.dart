@@ -101,7 +101,7 @@ class EmberPlayer extends SpriteAnimationComponent
   void onCollision(List<Vector2> intersectionPoints, PositionComponent other) {
     if (other is GroundBlock || other is PlatformBlock || other is Suelo || other is Decor) {
       if (intersectionPoints.length == 2) {
-        print("HEY HEY HEY!!!");
+        //print("HEY HEY HEY!!!");
         // Calculate the collision normal and separation distance.
         final mid = (intersectionPoints.elementAt(0) +
             intersectionPoints.elementAt(1)) / 2;

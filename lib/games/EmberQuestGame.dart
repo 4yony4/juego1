@@ -2,6 +2,7 @@ import 'dart:ui';
 
 import 'package:flame/components.dart';
 import 'package:flame/events.dart';
+import 'package:flame/experimental.dart';
 import 'package:flame/game.dart';
 import 'package:flame_tiled/flame_tiled.dart';
 import 'package:juego1/actors/EmberPlayer.dart';
@@ -10,6 +11,7 @@ import 'package:juego1/objects/Suelo.dart';
 import '../actors/WaterEnemy.dart';
 import '../managers/segment_manager.dart';
 import '../objects/Decor.dart';
+import '../objects/Fondo.dart';
 import '../objects/GroundBlock.dart';
 import '../objects/PlatformBlock.dart';
 import '../objects/Star.dart';
@@ -40,15 +42,23 @@ class EmberQuestGame extends FlameGame
       Vector2.all(128),
     );
 
-    camera.viewfinder.anchor = Anchor.topLeft;
+    camera.viewfinder.anchor = Anchor.center;
+    camera.backdrop.add(Fondo());
+
     initializeGame();
+    camera.follow(emberPlayer);
+
+    camera.setBounds(
+      Rectangle.fromLTWH(0, 0, mapa1.width, mapa1.height),
+      considerViewport: true,                     // no mostrar nada fuera del mapa
+    );
 
   }
 
-  @override
+  /*@override
   Color backgroundColor() {
     return const Color.fromARGB(255, 173, 223, 247);
-  }
+  }*/
 
   void initializeGame() {
     /*
