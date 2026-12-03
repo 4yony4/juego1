@@ -6,6 +6,9 @@ import 'package:flame/experimental.dart';
 import 'package:flame/game.dart';
 import 'package:flame_tiled/flame_tiled.dart';
 import 'package:juego1/actors/EmberPlayer.dart';
+import 'package:juego1/objects/FondoV1.dart';
+import 'package:juego1/objects/Hud.dart';
+import 'package:juego1/objects/Lluvia.dart';
 import 'package:juego1/objects/Suelo.dart';
 
 import '../actors/WaterEnemy.dart';
@@ -22,6 +25,8 @@ class EmberQuestGame extends FlameGame
   late EmberPlayer emberPlayer;
   double objectSpeed = 0.0;
   late TiledComponent mapa1;
+  int starsCollected = 0;
+  int health = 6;
 
   EmberQuestGame();
 
@@ -43,7 +48,18 @@ class EmberQuestGame extends FlameGame
     );
 
     camera.viewfinder.anchor = Anchor.center;
+    //camera.backdrop.add(Fondo());
     camera.backdrop.add(Fondo());
+    camera.backdrop.add(Lluvia(
+        imagen: 'assets/images/BG/parallax/lluvia_lejos.png',
+        factorCamara: 0.3,
+        velCaida: 350));
+
+    camera.viewport.add(Lluvia(
+        imagen: 'assets/images/BG/parallax/lluvia_cerca.png',
+        factorCamara: 0.8, velCaida: 900));
+
+    camera.viewport.add(Hud());
 
     initializeGame();
     camera.follow(emberPlayer);

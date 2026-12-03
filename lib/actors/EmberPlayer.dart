@@ -2,6 +2,7 @@ import 'dart:ui';
 
 import 'package:flame/collisions.dart';
 import 'package:flame/components.dart';
+import 'package:flame/effects.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/services.dart';
 import 'package:juego1/actors/WaterEnemy.dart';
@@ -27,8 +28,8 @@ class EmberPlayer extends SpriteAnimationComponent
   bool isOnGround = false;
 
   bool hasJumped = false;
+  bool hitByEnemy=false;
 
-  int iVidas=3;
   Vector2 vecPosicionInicial=Vector2(0, 0);
 
 
@@ -123,16 +124,34 @@ class EmberPlayer extends SpriteAnimationComponent
     }
 
     if(other is WaterEnemy){
-      if(iVidas>0){
-        iVidas--;
-        position=vecPosicionInicial;
-      }
-      else{
-        removeFromParent();
-      }
-
+      hit();
     }
 
     super.onCollision(intersectionPoints, other);
   }
+
+  // This method runs an opacity effect on ember
+  // to make it blink.
+  void hit() {
+    if (!hitByEnemy) {
+      gameRef.health--;
+      if(gameRef.health==0)removeFromParent();
+      hitByEnemy = true;
+      add(
+        OpacityEffect.fadeOut(
+          EffectController(
+            alternate: true,
+            duration: 0.1,
+            repeatCount: 5,
+          ),
+        )..onComplete = () {
+          hitByEnemy = false;
+        },
+      );
+    }
+
+  }
+
+
+
 }

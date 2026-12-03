@@ -9,7 +9,7 @@ class Decor extends PolygonComponent{
     required List<Vector2> puntos,
   }) : super(puntos){
     // Solo sirve para colisionar, el dibujo ya lo pone el mapa.
-    renderShape = true;
+    renderShape = false;
   }
 
   @override
