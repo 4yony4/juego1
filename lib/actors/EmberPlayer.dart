@@ -83,6 +83,7 @@ class EmberPlayer extends SpriteAnimationComponent
 
   @override
   bool onKeyEvent(KeyEvent event, Set<LogicalKeyboardKey> keysPressed) {
+    if(!gameRef.blGameStarted)return false;
     horizontalDirection = 0;
     horizontalDirection += (keysPressed.contains(LogicalKeyboardKey.keyA) ||
         keysPressed.contains(LogicalKeyboardKey.arrowLeft))
@@ -135,7 +136,9 @@ class EmberPlayer extends SpriteAnimationComponent
   void hit() {
     if (!hitByEnemy) {
       gameRef.health--;
-      if(gameRef.health==0)removeFromParent();
+      if(gameRef.health==0){
+        gameRef.gameOver();
+      }
       hitByEnemy = true;
       add(
         OpacityEffect.fadeOut(

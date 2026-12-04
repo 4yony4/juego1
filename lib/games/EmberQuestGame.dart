@@ -23,10 +23,13 @@ class EmberQuestGame extends FlameGame
     with HasKeyboardHandlerComponents,HasCollisionDetection{
 
   late EmberPlayer emberPlayer;
+  late Vector2 vecPosicionInicialEmber;
   double objectSpeed = 0.0;
   late TiledComponent mapa1;
   int starsCollected = 0;
-  int health = 6;
+  int health = 3;
+  bool blGameStarted=false;
+  late Lluvia _lluvia1,_lluvia2;
 
   EmberQuestGame();
 
@@ -50,14 +53,15 @@ class EmberQuestGame extends FlameGame
     camera.viewfinder.anchor = Anchor.center;
     //camera.backdrop.add(Fondo());
     camera.backdrop.add(Fondo());
-    camera.backdrop.add(Lluvia(
+
+    _lluvia1=Lluvia(
         imagen: 'assets/images/BG/parallax/lluvia_lejos.png',
         factorCamara: 0.3,
-        velCaida: 350));
+        velCaida: 350);
 
-    camera.viewport.add(Lluvia(
+    _lluvia2=Lluvia(
         imagen: 'assets/images/BG/parallax/lluvia_cerca.png',
-        factorCamara: 0.8, velCaida: 900));
+        factorCamara: 0.8, velCaida: 900);
 
     camera.viewport.add(Hud());
 
@@ -68,7 +72,27 @@ class EmberQuestGame extends FlameGame
       Rectangle.fromLTWH(0, 0, mapa1.width, mapa1.height),
       considerViewport: true,                     // no mostrar nada fuera del mapa
     );
+  }
 
+  void start(){
+    blGameStarted=true;
+    camera.backdrop.add(_lluvia1);
+    camera.viewport.add(_lluvia2);
+  }
+
+  void reset() {
+    starsCollected = 0;
+    health = 3;
+    emberPlayer.position=vecPosicionInicialEmber;
+    world.add(emberPlayer);
+    start();
+  }
+
+  void gameOver(){
+    overlays.add('GameOver');
+    emberPlayer.removeFromParent();
+    _lluvia1.removeFromParent();
+    _lluvia2.removeFromParent();
   }
 
   /*@override
@@ -93,6 +117,8 @@ class EmberQuestGame extends FlameGame
 
 
   }
+
+
 
   void addDecorsColisiones(){
     ObjectGroup decor=mapa1.tileMap.getLayer<ObjectGroup>("Decor")!;
@@ -124,8 +150,9 @@ class EmberQuestGame extends FlameGame
     for(TiledObject object in actors.objects){
 
       if(object.name=="emberPos"){
+        vecPosicionInicialEmber=Vector2(object.x, object.y);
         emberPlayer = EmberPlayer(
-          posInit: Vector2(object.x, object.y),
+          posInit: vecPosicionInicialEmber,
         );
         world.add(emberPlayer);
       }
